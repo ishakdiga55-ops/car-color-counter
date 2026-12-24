@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Car Color & Count Monitor</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- مكتبات الذكاء الاصطناعي لرصد السيارات -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.10.0/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js"></script>
+</head>
+<body>
+  <div class="dashboard" dir="ltr">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand">CAR COLOR & COUNT MONITOR</div>
+      <div class="live-info">
+        <span class="dot live" id="statusDot"></span>
+        <span id="modelStatus">Loading AI...</span>
+      </div>
+    </header>
+
+    <!-- Video Feed & Detection Overlay -->
+    <main class="video-section">
+      <div class="video-container">
+        <video id="trafficVideo" autoplay muted loop playsinline></video>
+        <canvas id="overlayCanvas"></canvas>
+        <div class="video-controls">
+          <button id="btnCamera" class="ctrl-btn">تشغيل الكاميرا</button>
+          <label class="ctrl-btn">
+            رفع فيديو
+            <input type="file" id="videoUpload" accept="video/*" hidden />
+          </label>
+          <button id="btnReset" class="ctrl-btn accent">تصفير العد</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Main Counters -->
+    <section class="metrics-grid">
+      <div class="card">
+        <div class="card-label">TOTAL PASSED</div>
+        <div class="card-value blue" id="totalCount">0</div>
+      </div>
+      <div class="card">
+        <div class="card-label">ON SCREEN</div>
+        <div class="card-value yellow" id="currentCount">0</div>
+      </div>
+      <div class="card">
+        <div class="card-label">TOP COLOR</div>
+        <div class="card-value white" id="topColor">—</div>
+      </div>
+    </section>
+
+    <!-- Color Breakdown -->
+    <section class="colors-section">
+      <div class="card-label">COLORS BREAKDOWN (توزيع الألوان)</div>
+      <div class="color-grid" id="colorGrid">
+        <!-- تملأ تلقائياً عبر app.js -->
+      </div>
+    </section>
+
+    <!-- Recent Log -->
+    <section class="log-panel">
+      <div class="code-header">
+        <span><span class="dot yellow-dot"></span> car_color_tracker.log</span>
+        <span class="running-text">live tracking</span>
+      </div>
+      <div class="log-body" id="eventLog">
+        <div class="log-line">Waiting for video or camera...</div>
+      </div>
+    </section>
+  </div>
+
+  <!-- كانفاس مخفي لتحليل بيكسلات اللون -->
+  <canvas id="sampleCanvas" hidden></canvas>
+  <script src="app.js"></script>
+</body>
+</html>
